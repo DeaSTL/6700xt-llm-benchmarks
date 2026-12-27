@@ -1,0 +1,121 @@
+{
+  "hardware": {
+    "machine": "Dell Precision 7820 Tower",
+    "os": "Ubuntu 26.04.1 LTS (Linux 7.0.0-44-generic)",
+    "gpu": "AMD Radeon RX 6700 XT (Sapphire Navi 22, 12,272 MiB GDDR6, 384 GB/s peak, ~298 GB/s measured effective)",
+    "cpu": "Dual Intel Xeon Gold 6126 (24 cores / 48 threads, AVX-512, 2 NUMA nodes)",
+    "ram": "64 GiB DDR4 (4x 16 GiB DIMMs across 4 of 12 memory channels)",
+    "storage": "960 GB Enterprise SATA SSD (VK0960GFDKK)",
+    "runtime": "ghcr.io/ggml-org/llama.cpp:full-vulkan (1.2.0-dev build 13719, commit 525dba565, Mesa RADV 26.0.8)"
+  },
+  "qwen4_gtt_cliff_extra": [
+    {
+      "quant": "UD-IQ3_XXS",
+      "shard1_gib": 16.03,
+      "peak_vram_mib": 12252,
+      "peak_gtt_mib": 7499,
+      "pp4096_tps": 50.0,
+      "decode_tps": 9.6,
+      "avg_power_w": 64.1,
+      "status": "partial_4of4_then_timeout"
+    },
+    {
+      "quant": "UD-Q4_K_M",
+      "shard1_gib": 22.04,
+      "peak_vram_mib": 12067,
+      "peak_gtt_mib": 13656,
+      "pp4096_tps": null,
+      "pp64_tps": 9.0,
+      "decode_tps": 3.7,
+      "avg_power_w": 53.9,
+      "status": "http_500_on_pp1024"
+    }
+  ],
+  "qwen4_hybrid_optimization_series": [
+    {
+      "label": "UD-IQ4_XS (mmap baseline)",
+      "decode_tps": 6.22,
+      "prefill_tps": 2.73,
+      "load_s": 110
+    },
+    {
+      "label": "UD-IQ4_XS (--load-mode none, repack)",
+      "decode_tps": 14.77,
+      "prefill_tps": 8.80,
+      "load_s": 59
+    },
+    {
+      "label": "UD-IQ4_XS (repack + MTP draft)",
+      "decode_tps": 14.96,
+      "prefill_tps": 6.01,
+      "load_s": 82
+    },
+    {
+      "label": "UD-IQ2_XXS (6 GiB MoE LRU + DFlash)",
+      "decode_tps": 16.22,
+      "prefill_tps": 68.59,
+      "load_s": 42
+    },
+    {
+      "label": "UD-IQ2_XXS (--fit on + repack + DFlash)",
+      "decode_tps": 19.53,
+      "prefill_tps": 98.32,
+      "load_s": 24
+    },
+    {
+      "label": "UD-IQ2_XXS (-ngl 99 + DFlash)",
+      "decode_tps": 22.15,
+      "prefill_tps": 91.98,
+      "load_s": 74
+    },
+    {
+      "label": "UD-IQ1_M (all-VRAM + DFlash)",
+      "decode_tps": 48.28,
+      "prefill_tps": 1067.5,
+      "load_s": 21
+    }
+  ],
+  "qwen35_parallel_batching": [
+    {
+      "concurrency": 1,
+      "total_tokens": 200,
+      "wall_s": 7.41,
+      "combined_wall_tps": 27.0,
+      "avg_per_stream_tps": 35.4,
+      "peak_combined_decode_tps": 35.4
+    },
+    {
+      "concurrency": 2,
+      "total_tokens": 400,
+      "wall_s": 10.24,
+      "combined_wall_tps": 39.0,
+      "avg_per_stream_tps": 32.6,
+      "peak_combined_decode_tps": 65.2
+    },
+    {
+      "concurrency": 4,
+      "total_tokens": 800,
+      "wall_s": 9.36,
+      "combined_wall_tps": 85.5,
+      "avg_per_stream_tps": 26.2,
+      "peak_combined_decode_tps": 104.8
+    }
+  ],
+  "qwen35_context_vram_cliff": [
+    {
+      "label": "32k Q8/Q8 (no vision)",
+      "vram_mib": 8556,
+      "decode_tps": 41.1
+    },
+    {
+      "label": "96k Q8/Q4 + vision (tuned)",
+      "vram_mib": 10353,
+      "decode_tps": 43.1
+    },
+    {
+      "label": "128k Q8/Q8 + vision (GTT spill)",
+      "vram_mib": 11314,
+      "decode_tps": 1.7
+    }
+  ]
+}
