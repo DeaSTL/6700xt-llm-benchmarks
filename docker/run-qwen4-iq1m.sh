@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Fastest 100%-VRAM Qwen4-35B-A3B config on 12 GB RX 6700 XT (~48 tok/s decode, ~1,067 tok/s pp4096, 71W)
-# Expects /home/deastl/models/Qwen4-35B-A3B-UD-IQ1_M to contain:
-#   - Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf (9.08/10.08 GiB)
+# Expects ${HOME}/models/Qwen4-35B-A3B-UD-IQ1_M to contain:
+#   - Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf (10.08 GiB)
 #   - Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf (10.73 GiB engram-IQ4_NL)
 #   - dflash-Qwen4-35B-A3B-Q4_K_M.gguf (230 MiB)
 set -euo pipefail
 
-MODEL_DIR="${1:-/home/deastl/models/Qwen4-35B-A3B-UD-IQ1_M}"
+MODEL_DIR="${1:-${HOME}/models/Qwen4-35B-A3B-UD-IQ1_M}"
 PORT="${PORT:-8081}"
 
 docker rm -f qwen4-iq1m >/dev/null 2>&1 || true

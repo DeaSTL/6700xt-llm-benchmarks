@@ -2,7 +2,7 @@
 # All-VRAM Qwen3.5-9B Q6_K with vision (mmproj-F16), 96k context pool, and 4 parallel slots (~43-105 tok/s)
 set -euo pipefail
 
-MODEL_DIR="${1:-/home/deastl/models/Qwen3.5-9B}"
+MODEL_DIR="${1:-${HOME}/models/Qwen3.5-9B}"
 PORT="${PORT:-8081}"
 
 docker rm -f qwen35-9b >/dev/null 2>&1 || true

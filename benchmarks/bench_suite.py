@@ -249,8 +249,24 @@ def read_int(path, default=0):
         return default
 
 
+def find_amd_drm_device():
+    drm_root = "/sys/class/drm"
+    try:
+        for entry in sorted(os.listdir(drm_root)):
+            if re.match(r"^card\d+$", entry):
+                dev = os.path.join(drm_root, entry, "device")
+                if os.path.exists(os.path.join(dev, "mem_info_vram_used")):
+                    return dev
+    except Exception:
+        pass
+    return "/sys/class/drm/card0/device"
+
+
+AMD_DRM_DEV = find_amd_drm_device()
+
+
 def read_hw_snapshot():
-    drm = "/sys/class/drm/card1/device"
+    drm = AMD_DRM_DEV
     hwmon = None
     try:
         hm_dir = os.path.join(drm, "hwmon")

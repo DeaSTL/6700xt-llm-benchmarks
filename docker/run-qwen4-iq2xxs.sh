@@ -2,7 +2,7 @@
 # 8/8 accuracy Qwen4-35B-A3B config on 12 GB RX 6700 XT (~22 tok/s decode, 67W, reasoning_effort=low default)
 set -euo pipefail
 
-MODEL_DIR="${1:-/home/deastl/models/Qwen4-35B-A3B-UD-IQ2_XXS}"
+MODEL_DIR="${1:-${HOME}/models/Qwen4-35B-A3B-UD-IQ2_XXS}"
 PORT="${PORT:-8081}"
 
 docker rm -f qwen4-iq2 >/dev/null 2>&1 || true
